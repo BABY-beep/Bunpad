@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; media-src 'self' file: blob: mediastream: https:; style-src 'self' 'unsafe-inline'; img-src 'self' data: file:" />
+  <title>BunPad</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="bunny" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffe6f2"/></linearGradient>
+    <linearGradient id="earIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc4e0"/><stop offset="1" stop-color="#ff9ccb"/></linearGradient>
+    <linearGradient id="phone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb3d9"/><stop offset="1" stop-color="#b79cff"/></linearGradient>
+  </defs>
+  <!-- ears -->
+  <g>
+    <path d="M30 46 C22 30 20 12 27 6 C34 1 42 14 43 40 Z" fill="url(#fur)" stroke="#f3cfe2" stroke-width="1.2"/>
+    <path d="M31.5 41 C26 29 25.5 15 29 11 C33 8 38 18 38.6 38 Z" fill="url(#earIn)"/>
+    <path d="M70 46 C76 34 84 22 82 12 C80 4 70 6 65 18 C61 28 58 38 57 41 Z" fill="url(#fur)" stroke="#f3cfe2" stroke-width="1.2"/>
+    <path d="M67 40 C72 31 78 22 77 15 C76 10 70 12 67.5 20 C65 27 63 34 62 38 Z" fill="url(#earIn)"/>
+  </g>
+  <!-- head -->
+  <ellipse cx="50" cy="62" rx="33" ry="28" fill="url(#fur)" stroke="#f3cfe2" stroke-width="1.2"/>
+  <!-- headphones -->
+  <path d="M18.5 62 C18 36 82 36 81.5 62" fill="none" stroke="#2a2138" stroke-width="9" stroke-linecap="round" opacity=".18"/>
+  <path d="M18.5 61 C18 35 82 35 81.5 61" fill="none" stroke="url(#phone)" stroke-width="6.5" stroke-linecap="round"/>
+  <rect x="9.5" y="52" width="15" height="23" rx="7" fill="url(#phone)"/>
+  <rect x="75.5" y="52" width="15" height="23" rx="7" fill="url(#phone)"/>
+  <rect x="12.5" y="56" width="5" height="15" rx="2.5" fill="#fff" opacity=".35"/>
+  <rect x="78.5" y="56" width="5" height="15" rx="2.5" fill="#fff" opacity=".35"/>
+  <!-- face -->
+  <ellipse cx="38.5" cy="62" rx="4.6" ry="5.4" fill="#2a2138"/>
+  <ellipse cx="61.5" cy="62" rx="4.6" ry="5.4" fill="#2a2138"/>
+  <circle cx="40.2" cy="59.8" r="1.7" fill="#fff"/>
+  <circle cx="63.2" cy="59.8" r="1.7" fill="#fff"/>
+  <circle cx="37.4" cy="64.4" r="0.8" fill="#fff"/>
+  <circle cx="60.4" cy="64.4" r="0.8" fill="#fff"/>
+  <ellipse cx="30.5" cy="70" rx="5.2" ry="3.1" fill="#ff8cc6" opacity=".5"/>
+  <ellipse cx="69.5" cy="70" rx="5.2" ry="3.1" fill="#ff8cc6" opacity=".5"/>
+  <path d="M47.6 67.6 Q50 66.6 52.4 67.6 Q51.6 69.8 50 70.2 Q48.4 69.8 47.6 67.6 Z" fill="#ff7ab8"/>
+  <path d="M45.3 72 Q47.6 74.8 50 72.2 Q52.4 74.8 54.7 72" fill="none" stroke="#2a2138" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- music note sparkle -->
+  <g fill="#ffb3d9">
+    <path d="M86 26 v-11 l7 -2 v10" fill="none" stroke="#ffb3d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="84.3" cy="26.5" rx="2.4" ry="1.9"/>
+    <ellipse cx="91.3" cy="24.5" rx="2.4" ry="1.9"/>
+  </g>
+</symbol>
+      </svg>
+      <svg viewBox="0 0 100 100" class="logo" aria-hidden="true"><use href="#bunny"/></svg>
+      <div class="brand-text">
+        <span class="brand-name">BunPad</span>
+        <span class="brand-sub">soundboard</span>
+      </div>
+    </div>
+
+    <div class="player">
+      <div class="transport">
+        <button id="btnStop" class="icon" title="Stop (Esc)">
+          <svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></svg>
+        </button>
+        <button id="btnPlay" class="icon big" title="Play selected (Enter)">
+          <svg viewBox="0 0 24 24"><path d="M8.5 6.2v11.6a1 1 0 0 0 1.5.86l9.3-5.8a1 1 0 0 0 0-1.72L10 5.34a1 1 0 0 0-1.5.86z"/></svg>
+        </button>
+        <button id="btnSpeed" class="speed-btn" title="Playback speed">1×</button>
+        <button id="btnPause" class="icon" title="Pause / resume">
+          <svg viewBox="0 0 24 24"><rect x="6.5" y="5.5" width="4" height="13" rx="1.6"/><rect x="13.5" y="5.5" width="4" height="13" rx="1.6"/></svg>
+        </button>
+      </div>
+
+      <div class="nowplaying">
+        <div class="np-row">
+          <span class="np-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="np-title" id="npTitle">Nothing playing</span>
+          <span class="np-time" id="npTime">0:00 / 0:00</span>
+        </div>
+        <div class="np-bar seek" id="npBar" title="Click or drag to jump"><canvas id="npWave"></canvas><div class="np-fill" id="npFill"><span class="np-knob"></span></div></div>
+      </div>
+    </div>
+
+    <div class="vols" id="volMainWrap">
+      <label title="Volume">
+        <svg viewBox="0 0 24 24" class="vi"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input type="range" id="volMain" min="0" max="1" step="0.01" />
+      </label>
+    </div>
+    <div class="vols hidden" id="volMixWrap">
+      <label title="Volume of sounds sent to your mic"><span class="vt">Mic</span><input type="range" id="volSound" min="0" max="1" step="0.01" /></label>
+      <label title="Volume you hear yourself"><span class="vt">Me</span><input type="range" id="volMonitor" min="0" max="1" step="0.01" /></label>
+    </div>
+
+    <button id="btnHk" class="hk-toggle on" title="Hotkeys are ON (click to turn off)">
+      <svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 10h1.5M9.5 10H11M13 10h1.5M16.5 10H18M7.5 14h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="slash" d="M4 4l16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span id="hkLabel">Hotkeys on</span>
+    </button>
+
+    <button id="btnSettings" class="icon ghost" title="Settings">
+      <svg viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.2 13.4a7.4 7.4 0 0 0 0-2.8l1.9-1.5-1.9-3.3-2.3.9a7.3 7.3 0 0 0-2.4-1.4L14.2 3h-4.4l-.3 2.3a7.3 7.3 0 0 0-2.4 1.4l-2.3-.9-1.9 3.3 1.9 1.5a7.4 7.4 0 0 0 0 2.8l-1.9 1.5 1.9 3.3 2.3-.9a7.3 7.3 0 0 0 2.4 1.4l.3 2.3h4.4l.3-2.3a7.3 7.3 0 0 0 2.4-1.4l2.3.9 1.9-3.3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+
+  <div class="fxbar">
+    <span class="fx-label">Effects</span>
+    <button class="fx-arrow" id="fxLeft" title="Scroll">‹</button>
+    <div id="fxChips" class="fx-chips"></div>
+    <button class="fx-arrow" id="fxRight" title="Scroll">›</button>
+    <button id="fxClear" class="mini hidden" title="Turn all effects off">✕ Clear</button>
+  </div>
+
+  <div class="body">
+    <aside class="side">
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="search" type="search" placeholder="Find a sound…" spellcheck="false" />
+      </div>
+      <nav id="cats"></nav>
+    </aside>
+
+    <main class="list">
+      <div class="list-head">
+        <div>
+          <h1 id="catTitle">All sounds</h1>
+          <div class="muted small" id="catSub"></div>
+        </div>
+        <div class="head-actions">
+          <div class="view-toggle">
+            <button id="viewList" title="List view"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+            <button id="viewGrid" title="Grid view"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          </div>
+          <button id="btnSort" class="sort-btn" title="Sort sounds">⇅ <span id="sortLabel">Sort</span></button>
+          <button id="btnOnline" class="online-btn" title="Browse free sound websites and add sounds">🌐 Browse sounds</button>
+          <button id="btnAdd" class="primary"><span class="plus">+</span> Add sounds</button>
+        </div>
+      </div>
+      <div class="thead" id="listHead">
+        <div class="c-num">#</div>
+        <div class="c-title sortable" data-sort="name">Sound</div>
+        <div class="c-key">Hotkey</div>
+        <div class="c-dur sortable" data-sort="long">Length</div>
+        <div class="c-added sortable" data-sort="new">Added</div>
+      </div>
+      <div id="rows" class="rows" tabindex="0"></div>
+      <div id="empty" class="empty hidden"></div>
+    </main>
+  </div>
+
+  <footer class="status">
+    <span class="pill" id="stSounds"></span>
+    <button id="stHotkeys" class="pill link"></button>
+    <span class="pill" id="stAudio"></span>
+    <span class="grow"></span>
+    <span id="stSource" class="muted"></span>
+  </footer>
+
+  <div id="speedPop" class="pop hidden">
+    <div class="pop-title">Speed</div>
+    <div class="speed-chips" id="speedChips"></div>
+    <div class="slim"><input type="range" id="speedSlider" min="0.25" max="2" step="0.05" /><span class="val" id="speedVal">1×</span></div>
+    <label class="switch"><input type="checkbox" id="chkKeepPitch" /><span class="knob"></span> Keep pitch <span class="muted small">(like YouTube)</span></label>
+  </div>
+
+  <!-- Settings -->
+  <div id="settings" class="modal hidden">
+    <div class="panel" id="setPanel" data-tab="look">
+      <div class="panel-head">
+        <h2>Settings</h2>
+        <nav class="tabs" id="setTabs">
+          <button data-tab="look" class="on">🎨 Look</button>
+          <button data-tab="audio">🎧 Audio</button>
+          <button data-tab="effects">✨ Effects</button>
+          <button data-tab="hotkeys">⌨️ Hotkeys</button>
+          <button data-tab="library">📁 Library</button>
+          <button data-tab="remote">📱 Remote</button>
+          <button data-tab="app">⚙️ App</button>
+        </nav>
+        <button id="closeSettings" class="icon ghost" title="Close"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      </div>
+
+      <section class="card" data-tab="look">
+        <h3><span class="h-ico">🎨</span> Theme <span class="grow"></span><button id="resetLook" class="ghost-btn small-btn">↺ Reset look to default</button></h3>
+        <div class="theme-grid" id="themeGrid"></div>
+        <details class="guide" id="themeEditor">
+          <summary>Make your own colours</summary>
+          <div class="seg seg-sm">
+            <label class="seg-opt"><input type="radio" name="tmode" id="tmDark" /><span><b>🌙 Dark</b></span></label>
+            <label class="seg-opt"><input type="radio" name="tmode" id="tmLight" /><span><b>☀️ Light</b></span></label>
+          </div>
+          <div class="color-grid" id="colorGrid"></div>
+          <div class="row gap"><button id="saveTheme" class="primary">Save as my preset</button><button id="resetTheme" class="ghost-btn">Start from current preset</button></div>
+        </details>
+      </section>
+
+      <section class="card" data-tab="look">
+        <h3><span class="h-ico">🖼️</span> Background image</h3>
+        <p class="muted small">Use any picture from your PC. Blur and dim it so text stays easy to read.</p>
+        <div class="bg-row">
+          <div class="bg-preview" id="bgPreview"><span>No image</span></div>
+          <div class="bg-ctrls">
+            <div class="row gap"><button id="pickBg">Choose image…</button><button id="clearBg" class="ghost-btn">Remove</button></div>
+            <div class="grid">
+              <label for="bgBlur">Blur</label>
+              <div class="slim"><input type="range" id="bgBlur" min="0" max="40" step="1" /><span class="val" id="bgBlurVal"></span></div>
+              <label for="bgDim">Dim</label>
+              <div class="slim"><input type="range" id="bgDim" min="0" max="0.9" step="0.01" /><span class="val" id="bgDimVal"></span></div>
+              <label for="panelAlpha">Panels</label>
+              <div class="slim"><input type="range" id="panelAlpha" min="0.35" max="1" step="0.01" /><span class="val" id="panelAlphaVal"></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" data-tab="effects">
+        <h3><span class="h-ico">🎤</span> Autotune</h3>
+        <div class="grid">
+          <label for="atKey">Key</label>
+          <div class="row gap"><select id="atKey"></select><select id="atScale">
+            <option value="minor">Minor</option><option value="major">Major</option><option value="pentatonic">Pentatonic (rap)</option><option value="chromatic">Every note</option></select></div>
+          <label for="atStrength">Strength</label>
+          <div class="slim"><input type="range" id="atStrength" min="0" max="1" step="0.01" /><span class="val" id="atStrengthVal"></span></div>
+          <label for="atSpeed">Snap speed</label>
+          <div class="slim"><input type="range" id="atSpeed" min="0" max="1" step="0.01" /><span class="val" id="atSpeedVal"></span></div>
+        </div>
+        <p class="muted small">Fast snap + full strength = the robotic T-Pain / Travis sound. Lower = more natural. Travis always uses full strength and fast snap.</p>
+      </section>
+
+      <section class="card" data-tab="effects">
+        <h3><span class="h-ico">✨</span> Effects bar</h3>
+        <p class="muted small">Click to show or hide effects in the bar.</p>
+        <div class="fx-vis" id="fxVis"></div>
+        <div class="row gap"><button id="fxShowAll" class="ghost-btn">Show all</button><button id="fxHideAll" class="ghost-btn">Hide all</button></div>
+      </section>
+
+      <section class="card" data-tab="remote">
+        <h3><span class="h-ico">📱</span> Phone remote</h3>
+        <p class="muted small">Use your phone as a soundboard. Your phone and PC need to be on the same Wi-Fi. Windows may ask to allow BunPad on your network the first time: click Allow.</p>
+        <label class="switch"><input type="checkbox" id="chkRemote" /><span class="knob"></span> Turn on phone remote</label>
+        <div id="remoteBox" class="remote-box hidden">
+          <img id="remoteQr" alt="QR code" />
+          <div class="remote-info">
+            <b>Scan with your phone camera</b>
+            <code id="remoteUrl" class="path"></code>
+            <div class="row gap"><button id="remoteCopy">Copy link</button><button id="remoteNew" class="ghost-btn">Make a new secret link</button></div>
+            <p class="muted small">Only people with this link can control BunPad. Make a new link if you shared it by accident.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" data-tab="app">
+        <h3><span class="h-ico">🌍</span> Language</h3>
+        <div class="seg seg-sm lang-seg">
+          <label class="seg-opt"><input type="radio" name="lang" value="auto" /><span><b>Auto</b></span></label>
+          <label class="seg-opt"><input type="radio" name="lang" value="en" /><span><b>English</b></span></label>
+          <label class="seg-opt"><input type="radio" name="lang" value="fr" /><span><b>Français</b></span></label>
+          <label class="seg-opt"><input type="radio" name="lang" value="ar" /><span><b>العربية</b></span></label>
+        </div>
+      </section>
+
+      <section class="card" data-tab="app">
+        <h3><span class="h-ico">🪟</span> Windows</h3>
+        <label class="switch"><input type="checkbox" data-opt="closeToTray" /><span class="knob"></span> Closing the window keeps BunPad running in the tray</label>
+        <label class="switch"><input type="checkbox" data-opt="startWithWindows" /><span class="knob"></span> Start BunPad when Windows starts</label>
+        <label class="switch"><input type="checkbox" data-opt="startHidden" /><span class="knob"></span> …and start hidden in the tray</label>
+        <div class="row gap"><button id="btnQuit" class="ghost-btn">Quit BunPad completely</button></div>
+      </section>
+
+      <section class="card" data-tab="app">
+        <h3><span class="h-ico">🧩</span> Features</h3>
+        <p class="muted small">Turn parts of BunPad on or off.</p>
+        <label class="switch"><input type="checkbox" data-opt="showFxBar" /><span class="knob"></span> Effects bar</label>
+        <label class="switch"><input type="checkbox" data-opt="showWaveform" /><span class="knob"></span> Waveform in the progress bar</label>
+        <label class="switch"><input type="checkbox" data-opt="showSmart" /><span class="knob"></span> Recent and Most played lists</label>
+        <label class="switch"><input type="checkbox" data-opt="holdSpam" /><span class="knob"></span> Hold a hotkey to spam the sound</label>
+        <label class="switch"><input type="checkbox" data-opt="confirmDelete" /><span class="knob"></span> Ask before deleting</label>
+        <label class="switch"><input type="checkbox" data-opt="showLinks" /><span class="knob"></span> YouTube links</label>
+        <label class="switch"><input type="checkbox" data-opt="showSearch" /><span class="knob"></span> Online sound search</label>
+        <label class="switch"><input type="checkbox" data-opt="showRecorder" /><span class="knob"></span> Recorder</label>
+        <div id="featExtra"></div>
+      </section>
+
+      <section class="card" data-tab="library">
+        <h3><span class="h-ico">📁</span> Your BunPad folder</h3>
+        <p class="muted small">All your sounds, categories and hotkeys live here. Soundpad isn't needed anymore.</p>
+        <code id="libPath" class="path"></code>
+        <div class="row gap">
+          <button id="openLib">Open folder</button>
+          <button id="reimport">Import from Soundpad again…</button>
+        </div>
+      </section>
+
+      <section class="card" data-tab="library">
+        <h3><span class="h-ico">🔍</span> Online sound search</h3>
+        <p class="muted small">Search millions of free sounds on Freesound.org and add them in one click. It needs a free API key: make an account, then get a key at <a href="https://freesound.org/apiv2/apply" target="_blank">freesound.org/apiv2/apply</a>.</p>
+        <div class="row gap"><input class="text" id="fsKeySet" placeholder="Freesound API key" spellcheck="false" /><button id="fsKeySetBtn">Save</button></div>
+      </section>
+
+      <section class="card" data-tab="library">
+        <h3><span class="h-ico">📦</span> Share boards</h3>
+        <p class="muted small">Export your whole board (sounds, categories, hotkeys, settings per sound) as one <b>.bunpad</b> file. Friends can import it, or drag it onto BunPad. To share just one category, right-click it → Export as board.</p>
+        <div class="row gap"><button id="btnExport">Export my board…</button><button id="btnImportBoard">Import a board…</button></div>
+      </section>
+
+      <section class="card" data-tab="audio">
+        <h3><span class="h-ico">🎧</span> Audio output</h3>
+        <div class="seg">
+          <label class="seg-opt"><input type="radio" name="mode" id="modeSingle" /><span><b>Simple</b><small>One output, Sonar routes it</small></span></label>
+          <label class="seg-opt"><input type="radio" name="mode" id="modeMix" /><span><b>Advanced</b><small>Mix my mic in via a virtual cable</small></span></label>
+        </div>
+        <div id="singleBox">
+          <div class="grid">
+            <label for="selOut">Play sounds on</label>
+            <select id="selOut"></select>
+          </div>
+          <p class="muted small">Each sound plays once, on this device only. BunPad never touches your mic. Leave it on Windows default and move <b>BunPad</b> to any channel in Sonar, or pick a Sonar channel here (like <i>SteelSeries Sonar - Aux</i>).</p>
+        </div>
+        <div id="mixBox">
+          <div class="grid">
+            <label for="selMic">Your mic</label>
+            <select id="selMic"></select>
+            <label for="selMix">Send to</label>
+            <select id="selMix"></select>
+            <label for="selMon">Hear it on</label>
+            <select id="selMon"></select>
+          </div>
+          <label class="switch"><input type="checkbox" id="chkPass" /><span class="knob"></span> Mix my voice in with the sounds</label>
+          <label class="switch"><input type="checkbox" id="chkMon" /><span class="knob"></span> Let me hear the sounds</label>
+          <div class="grid">
+            <label for="volMic">Mic volume</label>
+            <input type="range" id="volMic" min="0" max="1.5" step="0.01" />
+          </div>
+          <div id="routeWarn" class="warn hidden"></div>
+          <details class="guide">
+            <summary>Virtual cable setup (Sonar)</summary>
+            <ol>
+              <li>Install <b>VB-Audio Virtual Cable</b> (free) and restart.</li>
+              <li><b>Your mic</b> → <i>SteelSeries Sonar - Microphone</i></li>
+              <li><b>Send to</b> → <i>CABLE Input (VB-Audio Virtual Cable)</i></li>
+              <li><b>Hear it on</b> → <i>SteelSeries Sonar - Media</i></li>
+              <li>In Discord or your game, set the input to <i>CABLE Output</i>.</li>
+            </ol>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" data-tab="hotkeys">
+        <h3><span class="h-ico">⌨️</span> Hotkeys</h3>
+        <label class="switch"><input type="checkbox" id="chkSpam" /><span class="knob"></span> Hold a hotkey to spam the sound</label>
+        <div class="grid" id="spamOpts">
+          <label for="spamSpeed">Spam speed</label>
+          <div class="slim"><input type="range" id="spamSpeed" min="40" max="300" step="10" style="direction: rtl" /> <span class="val" id="spamSpeedVal"></span></div>
+          <label for="spamMax">Max copies at once</label>
+          <div class="slim"><input type="range" id="spamMax" min="2" max="24" step="1" /> <span class="val" id="spamMaxVal"></span></div>
+        </div>
+        <p class="muted small">Tap plays once. Hold stacks a new copy every few ms, so it stutters instead of restarting. Let go and the copies finish.</p>
+        <label class="switch"><input type="checkbox" id="chkOverlap" /><span class="knob"></span> Let different sounds overlap</label>
+
+        <div class="grid hk-grid">
+          <label>Stop all sounds</label>
+          <div class="row gap"><button class="hk" data-hk="stopHotkey"></button><button class="clear ghost-btn" data-clear="stopHotkey">Clear</button></div>
+          <label>Pause / resume</label>
+          <div class="row gap"><button class="hk" data-hk="pauseHotkey"></button><button class="clear ghost-btn" data-clear="pauseHotkey">Clear</button></div>
+          <label>Turn hotkeys on / off</label>
+          <div class="row gap"><button class="hk" data-hk="toggleHotkey"></button><button class="clear ghost-btn" data-clear="toggleHotkey">Clear</button></div>
+        </div>
+        <p class="muted small">Set a sound's hotkey by right-clicking it, or the “+ hotkey” button on its row. Right-click an effect button to give it a hotkey too. The on/off hotkey keeps working while hotkeys are off. Close Soundpad while BunPad is open so they don't fight over the keys.</p>
+        <div id="hkFailed"></div>
+      </section>
+
+      <p class="muted small ver" id="ver"></p>
+    </div>
+  </div>
+
+  <div id="ctx" class="ctx hidden"></div>
+
+  <!-- small dialogs (rename, hotkey, colour, confirm) -->
+  <div id="dlg" class="modal hidden">
+    <div class="panel dlg-panel">
+      <h2 id="dlgTitle"></h2>
+      <div id="dlgBody"></div>
+      <div id="dlgFoot" class="dlg-foot"></div>
+    </div>
+  </div>
+
+  <!-- first run / import from Soundpad -->
+  <div id="setup" class="modal hidden">
+    <div class="panel setup-panel">
+      <div class="setup-hero">
+        <svg viewBox="0 0 100 100" class="hero-bun" aria-hidden="true"><use href="#bunny"/></svg>
+      </div>
+      <h2 id="setupTitle">Welcome to BunPad!</h2>
+      <p id="setupIntro" class="muted"></p>
+      <div id="spInfo"></div>
+
+      <div id="setupActions">
+        <label class="switch"><input type="checkbox" id="chkCopy" checked /><span class="knob"></span> Copy the sound files into my BunPad folder <span class="muted small">(recommended)</span></label>
+        <p class="muted small copy-note">Your sounds get their own home in <b>Documents\BunPad\Sounds</b>, so moving or deleting Soundpad's files won't break anything.</p>
+        <div class="setup-btns">
+          <button id="btnImport" class="primary big-btn">Import my Soundpad sounds</button>
+          <button id="btnFresh">Start with an empty board</button>
+          <button id="btnSetupClose" class="hidden">Cancel</button>
+        </div>
+        <button id="btnOtherSpl" class="linkish">Use a different Soundpad list (.spl)…</button>
+      </div>
+
+      <div id="setupProgress" class="hidden">
+        <div class="np-bar big"><div class="np-fill" id="impFill"></div></div>
+        <div class="muted small" id="impText">Starting…</div>
+      </div>
+
+      <div id="setupDone" class="hidden">
+        <h3>All done! (ﾉ◕ヮ◕)ﾉ*:・ﾟ✧</h3>
+        <ul id="doneList"></ul>
+        <p class="muted small">From now on BunPad uses its own folder. You can close Soundpad for good.</p>
+        <button id="btnDone" class="primary big-btn">Let's go</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="dropOverlay" class="drop-overlay"><div><div class="drop-ico">♪</div>Drop sounds to add them</div></div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="i18n.js"></script>
+  <script src="themes.js"></script>
+  <script src="fx.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

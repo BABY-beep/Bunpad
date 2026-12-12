@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; style-src 'self' 'unsafe-inline'; img-src 'self' data: file: https:; media-src 'self' https: http: blob:" />
+  <title>BunPad · Sound browser</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="browser.css" />
+</head>
+<body class="sb">
+  <header class="sb-top">
+    <div class="sb-nav">
+      <button class="icon" id="back" title="Back">‹</button>
+      <button class="icon" id="fwd" title="Forward">›</button>
+      <button class="icon" id="reload" title="Reload">⟳</button>
+    </div>
+    <form id="urlForm" class="sb-url"><input id="url" spellcheck="false" placeholder="Search sounds or type a website…" /></form>
+    <label class="sb-prev" title="Where you hear previews while browsing">🎧 <select id="previewOut"></select></label>
+    <button id="pageBtn" class="sb-page">♪ <span id="pageCount">0</span> sounds on this page</button>
+  </header>
+  <div class="sb-main">
+    <aside class="sb-side">
+      <div class="sb-side-label">Sound websites</div>
+      <nav class="sb-sites" id="sites"></nav>
+    </aside>
+    <webview id="view" partition="persist:bunpad-browser" allowpopups></webview>
+    <aside class="sb-drawer hidden" id="drawer">
+      <div class="sb-dhead"><b>Sounds on this page</b><button class="icon ghost" id="drawerClose">✕</button></div>
+      <p class="muted small" id="drawerHint">Press play on a sound on the page and it shows up here. Then press + Add.</p>
+      <div id="found" class="sb-found"></div>
+    </aside>
+  </div>
+  <footer class="sb-foot"><label class="sb-target">📥 <span id="targetLabel">Save to</span> <select id="target"></select></label><span class="grow"></span><span id="status" class="muted"></span></footer>
+  <div id="pick" class="pick hidden"></div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="i18n.js"></script>
+  <script src="themes.js"></script>
+  <script src="browser.js"></script>
+</body>
+</html>

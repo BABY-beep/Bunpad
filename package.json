@@ -1,0 +1,103 @@
+{
+  "name": "bunpad",
+  "productName": "BunPad",
+  "version": "1.10.2",
+  "description": "BunPad - a cute, free soundboard for Windows with global hotkeys and live effects",
+  "main": "main.js",
+  "author": "BABY-beep",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/lib-test.js",
+    "dist": "electron-builder --win nsis --x64",
+    "dist:zip": "electron-builder --win zip --x64"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.12.1",
+    "qrcode": "^1.5.4",
+    "yauzl": "^3.4.0",
+    "yazl": "^3.3.1"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.0.0",
+    "pe-library": "^2.0.3",
+    "resedit": "^2.0.3"
+  },
+  "build": {
+    "appId": "gg.bunbop.bunpad",
+    "productName": "BunPad",
+    "copyright": "\u00a9 BunBop",
+    "files": [
+      "main.js",
+      "preload.js",
+      "preload-browser.js",
+      "src/**/*",
+      "build/icon.png",
+      "package.json",
+      "!node_modules/@ffmpeg-installer/**"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "afterPack": "scripts/after-pack.js",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "BunPad",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "BunPad-Setup-${version}.exe",
+      "uninstallDisplayName": "BunPad"
+    },
+    "extraResources": [
+      {
+        "from": "node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe",
+        "to": "ffmpeg.exe"
+      },
+      {
+        "from": "build/licenses",
+        "to": "licenses"
+      }
+    ]
+  },
+  "optionalDependencies": {
+    "@ffmpeg-installer/win32-x64": "^4.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BABY-beep/Bunpad.git"
+  },
+  "homepage": "https://github.com/BABY-beep/Bunpad#readme",
+  "bugs": {
+    "url": "https://github.com/BABY-beep/Bunpad/issues"
+  },
+  "keywords": [
+    "soundboard",
+    "soundpad",
+    "voice changer",
+    "hotkeys",
+    "electron",
+    "windows",
+    "autotune",
+    "sonar"
+  ]
+}
